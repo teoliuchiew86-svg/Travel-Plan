@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>China Family Trip Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1c2a2e;--mut:#5d6b6e;--line:#dcdad0;--jade:#1f7a66;--jadeb:#e0f0ea;--per:#c9601a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201f;--card:#1c2c2b;--ink:#eaf0ee;--mut:#9db0ac;--line:#2f4442;--jade:#4cc3a6;--jadeb:#21403a;--per:#f09450}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:16px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+h1{font-size:28px}h2{font-size:20px;margin:18px 0 8px}
+.sub{color:var(--mut);margin:4px 0 14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tabs button{border:0;background:none;color:var(--mut);font:600 15px inherit;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--jade);border-color:var(--jade)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=search]{flex:1 1 180px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--jade);border-color:var(--jade);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card b{font-size:16px}.cn{color:var(--per);font-size:15px}
+.tag{font-size:12px;background:var(--jadeb);color:var(--jade);border-radius:4px;padding:1px 7px;align-self:flex-start}
+.tip{color:var(--mut);font-size:13px}
+.row{display:flex;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.btn{border:1px solid var(--jade);background:var(--jade);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.o{background:none;color:var(--jade)}.btn.s{padding:3px 8px;font-size:13px}
+.btn.d{border-color:#b3362b;color:#b3362b;background:none}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:90px 1fr;gap:8px}
+.item input[type=time]{width:90px}
+.item .nt{width:100%;margin-top:4px}
+.empty{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tools div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.hide{display:none}
+.leg{margin:-2px 0 6px 12px}
+.tk{font-size:12px;border-radius:4px;padding:1px 7px;align-self:flex-start}.tk.free,.tk.book{background:var(--jadeb);color:var(--jade)}.tk.paid,.tk.mix{background:#fbe6d6;color:#9a4a10}
+.ex{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;align-items:center}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card)}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.big{font:700 24px Fraunces,Georgia,serif}
+@media print{.tabs,.bar,.chips,.btn,.days button,.noprint{display:none!important}body{background:#fff;color:#000}.item{break-inside:avoid}#p-plan{display:block!important}.pv{display:block!important}}
+.pv{display:none}
+</style></head><body><div class="w">
+<h1>Xiamen · Shanghai trip, 2–12 Dec</h1>
+<p class="sub">Places, restaurants and food to choose from. Build your day-by-day plan and print it before you fly.</p>
+<div class="tabs"><button data-t="explore" class="on">Explore</button><button data-t="plan">My itinerary</button><button data-t="spend">Spending</button><button data-t="tips">Travel tips</button></div>
+
+<section id="p-explore">
+ <div class="bar"><input type="search" id="q" placeholder="Search place, food or Chinese name"><select id="city"></select><select id="addday" title="Add to day"></select><select id="tkf"><option value="">Tickets: any</option><option value="free">Free only</option><option value="paid">Paid only</option></select><select id="nearsel"></select><select id="rad"><option value="1">1 km</option><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option></select></div>
+ <div class="chips" id="cats"></div>
+ <div class="grid" id="list"></div>
+ <h2>Add your own place</h2>
+ <form class="add" id="own">
+  <input name="name" placeholder="Place name" required><input name="cn" placeholder="Chinese name (optional)">
+  <input name="city" placeholder="City" required>
+  <select name="cat"><option>Attraction</option><option>Restaurant</option><option>Food</option><option>Shopping</option></select>
+  <input name="tip" placeholder="Note or tip"><button class="btn">Save to database</button>
+ </form>
+</section>
+
+<section id="p-plan" class="hide">
+ <div class="bar noprint"><label>Trip start <input type="date" id="start"></label><button class="btn o" id="print">Print itinerary</button></div>
+ <div class="days" id="days"></div>
+ <div id="items"></div>
+ <div class="bar noprint" style="margin-top:12px"><input id="custom" placeholder="Add a custom stop (hotel, flight, train…)" style="flex:1 1 220px"><button class="btn" id="addc">Add to this day</button></div>
+</section>
+
+<section id="p-spend" class="hide">
+ <div class="bar noprint"><label>Exchange rate: 1 ¥ = RM <input type="number" step="0.01" min="0.01" id="rate" style="width:90px"></label><span class="tip">Update to the rate you get in China.</span></div>
+ <form class="add" id="spf">
+  <input name="amt" type="number" step="0.01" min="0" placeholder="Amount" required>
+  <select name="cur"><option>CNY</option><option>MYR</option></select>
+  <select name="cat" id="scat"></select>
+  <input name="desc" placeholder="What was it for?">
+  <select name="paid" id="paid"></select>
+  <input name="date" type="date" id="sdate">
+  <div id="split" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center"></div>
+  <button class="btn">Save expense</button>
+ </form>
+ <div id="sp-out"></div>
+</section>
+
+<section id="p-tips" class="hide">
+ <div class="tools">
+  <div><b>Payments</b><p class="tip">Set up Alipay or WeChat Pay with an overseas card before you go. Many places prefer them to cash and cards.</p></div>
+  <div><b>Apps</b><p class="tip">Download Alipay, WeChat, Amap or Baidu Maps, DiDi for taxis, and a translator app. Save Chinese names from this portal to show drivers.</p></div>
+  <div><b>Internet</b><p class="tip">Google, WhatsApp and many Western apps are blocked. Get an eSIM or roaming plan with international access.</p></div>
+  <div><b>Tickets</b><p class="tip">Book Disney tickets and the hotel shuttle ahead. Wuzhen check-in closes at 16:00. Bring passports for Gulangyu ferry and attractions.</p></div>
+  <div><b>Winter weather</b><p class="tip">December is cool and damp in Shanghai, Suzhou and Hangzhou, and milder in Xiamen. Pack layers and a light rain jacket.</p></div>
+  <div><b>Food with family</b><p class="tip">Say “bu yao la” (不要辣) for no spice, “wei la” (微辣) for mild. Tell staff about allergies in Chinese and check halal needs per restaurant.</p></div>
+ </div>
+ <p class="tip">Always confirm visa rules, opening hours and ticket prices on official sources before travel, as details change.</p>
+</section>
+</div>
+<script>
+const D=[
+["Xiamen","Attraction","Nanputuo Temple","南普陀寺","Free entry. Go early. Next to Xiamen University.",24.4433,118.0963],
+["Xiamen","Restaurant","Nanputuo Vegetarian Restaurant","南普陀素菜馆","Vegetarian meals inside the temple grounds.",24.4437,118.0955],
+["Xiamen","Attraction","Xiamen University & Furong Tunnel","厦门大学 芙蓉隧道","Pretty campus with a graffiti tunnel. Check visit rules.",24.4380,118.0970],
+["Xiamen","Attraction","Shapowei Art Zone","沙坡尾","Old fishing port with cafes and small shops.",24.4425,118.0875],
+["Xiamen","Attraction","Gulangyu Island","鼓浪屿","Ferry needed. Bring passports and buy tickets early.",24.4465,118.0650],
+["Xiamen","Attraction","Longtou Road, Gulangyu","龙头路","Main snack street: pies, milk tea, seafood.",24.4472,118.0648],
+["Xiamen","Attraction","Sunlight Rock","日光岩","Best view over Gulangyu. Short climb.",24.4440,118.0660],
+["Xiamen","Attraction","Zhongshan Road Pedestrian Street","中山路步行街","Old arcade street for snacks and shopping.",24.4555,118.0782],
+["Xiamen","Restaurant","Huang Zehe Peanut Soup","黄则和花生汤","Famous peanut soup and Xiamen snacks.",24.4558,118.0778],
+["Xiamen","Attraction","Zengcuoan Fishing Village","曾厝垵","Food street for seafood and satay noodles.",24.4310,118.1060],
+["Xiamen","Attraction","Hulishan Fortress","胡里山炮台","Coastal fort with a huge old cannon.",24.4335,118.1130],
+["Xiamen","Attraction","Huandao Road (Island Ring Road)","环岛路","Seaside road for walking or cycling.",24.4350,118.1100],
+["Xiamen","Attraction","Jimei School Village","集美学村","Historic school buildings by the sea.",24.5720,118.0990],
+["Xiamen","Food","Peanut soup","花生汤","Sweet warm soup, a Xiamen favourite."],
+["Xiamen","Food","Satay noodles","沙茶面","Noodles in rich peanut and shrimp broth."],
+["Xiamen","Food","Oyster omelette","海蛎煎","Crispy omelette with fresh oysters."],
+["Xiamen","Food","Xiamen spring roll","薄饼","Soft crepe wrapped with vegetables and egg."],
+["Shanghai","Attraction","Shanghai Disneyland","上海迪士尼乐园","Arrive at opening. Use the hotel shuttle.",31.1434,121.6580],
+["Shanghai","Attraction","Disneytown","迪士尼小镇","Free shopping and dining area by the park.",31.1485,121.6525],
+["Shanghai","Attraction","Shanghai Wild Animal Park","上海野生动物园","Drive-through safari and walk-through zones.",31.0590,121.7270],
+["Shanghai","Attraction","Waibaidu Bridge","外白渡桥","Classic photo spot at Suzhou Creek.",31.2450,121.4895],
+["Shanghai","Attraction","The Bund","外滩","Skyline views, best at night.",31.2400,121.4903],
+["Shanghai","Attraction","Bund Yuan Christmas Market","外滩源","Christmas lights and market in December.",31.2427,121.4915],
+["Shanghai","Attraction","Nanjing Road Pedestrian Street","南京路步行街","Shopping street, very busy at night.",31.2375,121.4825],
+["Shanghai","Restaurant","Shanghai No.1 Food Store","上海第一食品商店","Old brand for snacks, sweets and gifts.",31.2358,121.4780],
+["Shanghai","Attraction","Yu Garden & Yuyuan Bazaar","豫园 豫园商城","Classical garden and old town bazaar.",31.2272,121.4923],
+["Shanghai","Restaurant","Nanxiang Steamed Bun Restaurant","南翔馒头店","Famous soup dumplings at Yuyuan. Long queue.",31.2271,121.4922],
+["Shanghai","Restaurant","Lu Bo Lang","绿波廊","Old Shanghai restaurant by the Yuyuan zigzag bridge.",31.2269,121.4926],
+["Shanghai","Attraction","Wukang Road & Wukang Mansion","武康路 武康大楼","Tree-lined road with cafes and old villas.",31.2057,121.4383],
+["Shanghai","Attraction","Tianzifang","田子坊","Lanes of small shops, cafes and art.",31.2110,121.4690],
+["Shanghai","Attraction","Sinan Mansions","思南公馆","Quiet old villas with cafes.",31.2172,121.4705],
+["Shanghai","Attraction","Xintiandi","新天地","Restaurants and shops in stone-gate houses.",31.2195,121.4750],
+["Shanghai","Restaurant","Din Tai Fung (Xintiandi)","鼎泰丰 新天地","Xiaolongbao and sides. Confirm branch before going.",31.2190,121.4755],
+["Shanghai","Attraction","Jing’an Temple","静安寺","Golden temple in the middle of the city.",31.2234,121.4457],
+["Shanghai","Attraction","Oriental Pearl Tower","东方明珠","Lujiazui landmark across the river from the Bund.",31.2397,121.4998],
+["Shanghai","Food","Xiaolongbao","小笼包","Soup dumplings. Bite a small hole and sip the broth."],
+["Shanghai","Food","Shengjianbao","生煎包","Pan-fried pork buns with a crisp base."],
+["Shanghai","Food","Scallion oil noodles","葱油拌面","Simple noodles with crispy scallion oil."],
+["Shanghai","Food","Shanghai wontons","馄饨","Light soup wontons, good for breakfast."],
+["Shanghai","Food","Lion’s head meatballs","狮子头","Large soft pork meatballs in broth."],
+["Shanghai","Food","Hongshao rou","红烧肉","Sweet braised pork belly, a local classic."],
+["Shanghai","Restaurant","Lao Zheng Xing","老正兴","Old Shanghai cuisine near Fuzhou Road. Check opening hours.",31.2343,121.4795],
+["Shanghai","Restaurant","Jia Jia Tang Bao","佳家汤包","Soup dumpling shop near People’s Square. Simple and busy.",31.2350,121.4690],
+["Shanghai","Restaurant","Da Hu Chun","大壶春","Old pan-fried bun shop. Queue at peak times.",31.2260,121.4775],
+["Shanghai","Restaurant","Ye Shanghai","夜上海","Shanghai cuisine at Xintiandi. Good for family dinner.",31.2195,121.4760],
+["Shanghai","Restaurant","Old Jesse","老吉士","Home-style Shanghai dishes near Wukang Road. Book ahead.",31.2050,121.4410],
+["Shanghai","Restaurant","Wolfgang Puck Bar & Grill (Disneytown)","沃夫冈帕克","Western dining at Disneytown, near your Disney hotel.",31.1485,121.6525],
+["Xiamen","Food","Mian xian hu","面线糊","Thin noodle porridge, often eaten for breakfast."],
+["Xiamen","Food","Tu sun dong","土笋冻","Jelly made from sea worms. Adventurous snack."],
+["Xiamen","Food","Fish ball soup","鱼丸汤","Stuffed fish balls, popular on Gulangyu."],
+["Xiamen","Restaurant","Bashi Seafood Market","八市","Pick fresh seafood and have it cooked nearby. Agree prices first.",24.4570,118.0700],
+["Xiamen","Restaurant","Zhang San Feng Milk Tea","张三疯奶茶","Well-known milk tea shop on Gulangyu.",24.4470,118.0650],
+["Xiamen","Restaurant","Ye’s Mochi","叶氏麻糍","Famous Gulangyu mochi snack.",24.4468,118.0655],
+["Suzhou","Attraction","Humble Administrator’s Garden","拙政园","Largest classical garden. Go early.",31.3235,120.6293],
+["Suzhou","Attraction","Suzhou Museum","苏州博物馆","Modern building by I. M. Pei, beside the garden.",31.3240,120.6260],
+["Suzhou","Attraction","Pingjiang Road","平江路","Canal-side old street with tea houses.",31.3170,120.6335],
+["Suzhou","Attraction","Shantang Street","山塘街","Canal street, pretty at night.",31.3220,120.5990],
+["Suzhou","Attraction","Xiyuan Temple","西园寺","Active temple next to Lingering Garden.",31.3160,120.5880],
+["Suzhou","Restaurant","Songhelou","松鹤楼","Old Suzhou restaurant on Guanqian Street.",31.3115,120.6240],
+["Suzhou","Food","Suzhou noodles","苏式面","Light noodles with braised toppings."],
+["Suzhou","Food","Squirrel mandarin fish","松鼠桂鱼","Crispy sweet and sour fish, a Suzhou classic."],
+["Wuzhen","Attraction","Wuzhen West Scenic Area","乌镇西栅","Water town. Staying inside gives the night view.",30.6400,120.4870],
+["Wuzhen","Food","Wuzhen snacks","乌镇小吃","Try rice cakes (定胜糕) and local rice wine (三白酒)."],
+["Hangzhou","Attraction","Lingyin Temple & Feilai Peak","灵隐寺 飞来峰","Tickets needed for both. Go early.",30.2416,120.1012],
+["Hangzhou","Attraction","West Lake","西湖","Walk Broken Bridge and the lakeside.",30.2598,120.1488],
+["Hangzhou","Attraction","Hubin Road Pedestrian Street","湖滨步行街","Shopping and cafes beside the lake.",30.2578,120.1620],
+["Hangzhou","Attraction","Hefang Street","河坊街","Old street for snacks and souvenirs.",30.2410,120.1700],
+["Hangzhou","Attraction","Xixi Wetland","西溪湿地","Boat ride through the waterways.",30.2700,120.0600],
+["Hangzhou","Restaurant","Louwailou","楼外楼","Classic West Lake restaurant for fish and shrimp.",30.2565,120.1410],
+["Hangzhou","Restaurant","Grandma’s Home","外婆家","Affordable Hangzhou-style chain. Busy at peak times.",30.2575,120.1625],
+["Hangzhou","Food","West Lake vinegar fish","西湖醋鱼","Sweet and sour river fish."],
+["Hangzhou","Food","Dongpo pork","东坡肉","Soft braised pork belly."],
+["Hangzhou","Food","Longjing shrimp","龙井虾仁","Shrimp stir-fried with Longjing tea."]
+];
+const TL={free:"Free",paid:"Ticket needed",mix:"Free + paid parts",book:"Free, booking needed"};
+const TK={"Nanputuo Temple":["free"],"Xiamen University & Furong Tunnel":["book","Reservation and ID usually needed"],"Shapowei Art Zone":["free"],"Gulangyu Island":["mix","Ferry RMB 35 each (your sheet). Some sites inside need tickets"],"Longtou Road, Gulangyu":["free"],"Sunlight Rock":["paid"],"Zhongshan Road Pedestrian Street":["free"],"Zengcuoan Fishing Village":["free"],"Hulishan Fortress":["paid"],"Huandao Road (Island Ring Road)":["free"],"Jimei School Village":["free"],
+"Shanghai Disneyland":["paid","Book ahead"],"Disneytown":["free"],"Shanghai Wild Animal Park":["paid"],"Waibaidu Bridge":["free"],"The Bund":["free"],"Bund Yuan Christmas Market":["free"],"Nanjing Road Pedestrian Street":["free"],"Yu Garden & Yuyuan Bazaar":["mix","Garden RMB 40 each (your sheet). Bazaar free"],"Wukang Road & Wukang Mansion":["free"],"Tianzifang":["free"],"Sinan Mansions":["free"],"Xintiandi":["free"],"Jing’an Temple":["paid","RMB 50 each (your sheet)"],"Oriental Pearl Tower":["paid"],
+"Humble Administrator’s Garden":["paid","RMB 80 each (your sheet). Book ahead"],"Suzhou Museum":["book","Timed reservation usually needed"],"Pingjiang Road":["free"],"Shantang Street":["free","Boat rides paid"],"Xiyuan Temple":["paid","RMB 5 each (your sheet)"],"Wuzhen West Scenic Area":["paid","Your stay includes the ticket"],
+"Lingyin Temple & Feilai Peak":["paid","Two tickets"],"West Lake":["free","Boats and some sites paid"],"Hubin Road Pedestrian Street":["free"],"Hefang Street":["free"],"Xixi Wetland":["paid"]};
+const I=(n,cn,c,t,note,la,lo)=>({name:n,cn,city:c,cat:"Plan",time:t,note,lat:la,lng:lo});
+const PRE=[
+[I("Flight MF8706 Penang to Xiamen","","Penang","19:15","Be at Penang airport 15:00. Arrive XMN T3 23:20. 9-seat charter to hotel booked (RMB 1400)."),I("Check in: Yilu Shuyuan Hotel (Zhongshan Road)","厦门驿鹭舒苑酒店(中山路步行街店)","Xiamen","","No. 13-2-2 Gugong Road, Siming. Booking 1433815718482049. Tel +86 18250877356",24.4560,118.0775)],
+[I("Nanputuo Temple","南普陀寺","Xiamen","","9-seat charter for 10 hours",24.4433,118.0963),I("Shapowei","沙坡尾","Xiamen","","",24.4425,118.0875),I("Gulangyu Island + Longtou Road","鼓浪屿 龙头路","Xiamen","","Ferry RMB 35 x 6 = RMB 210",24.4465,118.0650),I("Huandao Road","环岛路","Xiamen","","",24.4350,118.1100)],
+[I("Jimei School Village + Metro Line 1 sea crossing","集美学村 地铁1号线","Xiamen","","Sit on the right side for sea views",24.5720,118.0990),I("Go to Xiamen airport T3","厦门高崎国际机场T3","Xiamen","15:00",""),I("Flight MF8545 Xiamen to Shanghai Hongqiao T1","","Xiamen","19:00","Arrive SHA T1 20:40. 7-seat charter to hotel."),I("Check in: Heyi Yueju Hotel (Wild Animal Park)","荷逸·悦居酒店(上海野生动物园店)","Shanghai","","No. 9900 Hunan Highway, Huinan Town, Pudong. Booking 1433813819940538. Tel +86-21-68099222")],
+[I("Humble Administrator’s Garden","拙政园","Suzhou","","RMB 80 per person. 9-seat charter from Shanghai.",31.3235,120.6293),I("Pingjiang Road","平江路","Suzhou","","",31.3170,120.6335),I("Shantang Street","山塘街","Suzhou","","",31.3220,120.5990),I("Check in: Songling Hotel","苏州松陵饭店","Suzhou","","No. 51 Zhongshan North Road, Wujiang. Booking 1433813842863238 / 1433813842870373. Tel +86-512-63472888")],
+[I("Xiyuan Temple","西园寺","Suzhou","","RMB 5 per person",31.3160,120.5880),I("Wuzhen West Scenic Area (Xizha)","乌镇西栅","Wuzhen","","Use car park 1 near the tourist centre. Check in by 16:00 and pay on site. RMB 709 x 3 rooms unpaid. Ticket and breakfast included.",30.6400,120.4870),I("Stay inside the scenic area","乌镇旅游民宿临水标间","Wuzhen","","Booking crs260907000429")],
+[I("Feilai Peak + Lingyin Temple","飞来峰 灵隐寺","Hangzhou","","",30.2416,120.1012),I("West Lake","西湖","Hangzhou","","",30.2598,120.1488),I("Hubin Road Pedestrian Street","湖滨步行街","Hangzhou","","Many malls nearby",30.2578,120.1620),I("Check in: Holiday Inn Express Hangzhou Jiuzhou","杭州九州智选假日酒店","Hangzhou","","Runguang Building, No. 8 Jiuchang Road, Shangcheng. Tel +86-571-28072777")],
+[I("Xixi Wetland","西溪湿地","Hangzhou","","",30.2700,120.0600),I("Drive Hangzhou to Shanghai","","Shanghai","","9-seat charter"),I("Nanjing Road + Bund Yuan Christmas market","南京路 外滩源","Shanghai","","",31.2375,121.4825),I("Check in: Chuxin Moshe Hotel (Resort Zone)","上海初心莫舍酒店(上海国际旅游度假区店)","Shanghai","","No. 5, Lane 2316, Zhouzhu Road, Pudong. Booking 1433813842687851. Tel +86-18121396975",31.1450,121.6520)],
+[I("Shanghai Disneyland (full day)","上海迪士尼乐园","Shanghai","","Hotel shuttle: book a day before. Hours 6:30-7:30 am and 6:30-10:30 pm. Photographer RMB 500.",31.1434,121.6580)],
+[I("Street photoshoot (2 hours)","外白渡桥","Shanghai","11:00","Meet at Waibaidu Bridge, 11:00-13:00",31.2450,121.4895),I("Wukang Road & Wukang Mansion","武康路 武康大楼","Shanghai","","",31.2057,121.4383),I("Yu Garden, City God Temple, Yuyuan Bazaar","豫园 城隍庙 豫园商城","Shanghai","","Yu Garden RMB 40 per person",31.2272,121.4923),I("The Bund + Huangpu River cruise","外滩 黄浦江游船","Shanghai","","Cruise RMB 130 per person. Ferry nearby.",31.2400,121.4903),I("Check in: Sushi Light Luxury Hotel (Chenghuang Temple)","宿适轻奢酒店(上海外滩城隍庙店)","Shanghai","","No. 1 Lishui Road, Huangpu. Booking: RMB 499 (paid 99). Tel +86-21-68800999",31.2260,121.4900)],
+[I("Tianzifang","田子坊","Shanghai","","",31.2110,121.4690),I("Sinan Mansions","思南公馆","Shanghai","","",31.2172,121.4705),I("Jing’an Temple","静安寺","Shanghai","","RMB 50 per person",31.2234,121.4457),I("Xintiandi","新天地","Shanghai","","",31.2195,121.4750)],
+[I("At Hongqiao Airport T1","上海虹桥机场T1","Shanghai","06:00","Arrive 3.5 hours early. 7-seat charter. Booking 1433814446640609"),I("Flight MF8502 Shanghai to Xiamen","","Shanghai","10:10","Arrive XMN T3 12:05"),I("Flight MF8705 Xiamen to Penang","","Xiamen","13:50","Arrive Penang 18:15. Booking 1433813313739105")]
+];
+let S={start:"2026-12-02",days:PRE,cur:0,own:[]},st={city:"All",cat:"All",q:""};
+try{const r=localStorage.getItem("chinaTrip");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("chinaTrip",JSON.stringify(S))}catch(e){}};
+if(S.v!==2){S.days=PRE;S.start="2026-12-02";S.cur=0;S.v=2;save()}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const all=()=>D.map(a=>({city:a[0],cat:a[1],name:a[2],cn:a[3],tip:a[4],lat:a[5],lng:a[6],tk:TK[a[2]]})).concat(S.own);
+const cats=["All","Attraction","Restaurant","Food","Shopping"];
+function dl(i){const d=new Date(S.start+"T00:00:00");d.setDate(d.getDate()+i);return"Day "+(i+1)+" · "+(isNaN(d)?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}
+function tabs(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));["explore","plan","spend","tips"].forEach(t=>$("p-"+t).classList.toggle("hide",t!==b.dataset.t))})}
+function filters(){
+ const cs=["All"].concat([...new Set(all().map(x=>x.city))]);
+ $("city").innerHTML=cs.map(c=>`<option ${c===st.city?"selected":""}>${esc(c)}</option>`).join("");
+ $("cats").innerHTML=cats.map(c=>`<span class="chip ${c===st.cat?"on":""}" data-c="${c}">${c}</span>`).join("");
+ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{st.cat=c.dataset.c;filters();list()});
+}
+function dayopts(){$("addday").innerHTML=S.days.map((_,i)=>`<option value="${i}" ${i===S.cur?"selected":""}>Add to ${dl(i)}</option>`).join("")}
+function list(){
+ const q=st.q.toLowerCase();
+ const A=all(),R=+$("rad").value;let r=A.filter(x=>(st.city==="All"||x.city===st.city)&&(st.cat==="All"||x.cat===st.cat)&&tkok(x)&&(!q||(x.name+x.cn+x.tip+x.city).toLowerCase().includes(q)));
+ if(st.ref)r=r.filter(x=>x.lat!=null).map(x=>(x.d=hv(st.ref,x),x)).filter(x=>x.d<=R).sort((a,b)=>a.d-b.d);else r.forEach(x=>x.d=null);
+ $("list").innerHTML=r.length?r.map((x,i)=>`<div class="card"><span class="tag">${esc(x.city)} · ${esc(x.cat)}${x.d!=null?" · "+x.d.toFixed(1)+" km":""}</span><b>${esc(x.name)}</b>${x.cn?`<span class="cn">${esc(x.cn)}</span>`:""}<span class="tip">${esc(x.tip||"")}</span>${x.tk?`<span class="tk ${x.tk[0]}">${TL[x.tk[0]]}${x.tk[1]?" · "+esc(x.tk[1]):""}</span>`:""}<div class="row"><button class="btn s" data-a="${A.indexOf(x)}">Add to day</button>${x.cn?`<button class="btn s o" data-cp="${esc(x.cn)}">Copy Chinese name</button>`:""}</div></div>`).join(""):`<div class="empty">Nothing matches. Try another city or clear the search.</div>`;
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const x=all()[+b.dataset.a];S.days[+$("addday").value].push({name:x.name,cn:x.cn,city:x.city,cat:x.cat,time:"",note:"",lat:x.lat,lng:x.lng});S.cur=+$("addday").value;save();plan();b.textContent="Added ✓"});
+ document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.cp);b.textContent="Copied ✓"}catch(e){b.textContent=b.dataset.cp}});
+}
+function plan(){
+ $("start").value=S.start;
+ $("days").innerHTML=S.days.map((_,i)=>`<span class="chip ${i===S.cur?"on":""}" data-d="${i}">${dl(i)}</span>`).join("")+`<button class="btn s o" id="nd">+ Add day</button><button class="btn s d" id="rd">Remove day</button>`;
+ document.querySelectorAll("[data-d]").forEach(c=>c.onclick=()=>{S.cur=+c.dataset.d;save();plan()});
+ $("nd").onclick=()=>{S.days.push([]);S.cur=S.days.length-1;save();plan()};
+ $("rd").onclick=()=>{if(S.days.length>1&&confirm("Remove this day and its stops?")){S.days.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);save();plan()}};
+ const it=S.days[S.cur];
+ $("items").innerHTML=`<h2>${dl(S.cur)}</h2><p class="tip">Distances between stops are rough estimates (straight line plus 30% for roads). Check traffic on Amap.</p>`+(it.length?it.map((x,i)=>leg(it,i)+`<div class="item"><input type="time" value="${x.time||""}" data-t="${i}"><div><b>${esc(x.name)}</b> ${x.cn?`<span class="cn">${esc(x.cn)}</span>`:""} <span class="tip">${esc(x.city||"")}${x.cat?" · "+esc(x.cat):""}</span><input class="nt" placeholder="Notes: booking ref, address, reminders" value="${esc(x.note||"")}" data-n="${i}"><div class="row noprint">${x.lat!=null?`<button class="btn s" data-nb="${i}">Nearby 5 km</button>`:""}<button class="btn s o" data-u="${i}">Up</button><button class="btn s o" data-w="${i}">Down</button><button class="btn s d" data-x="${i}">Remove</button></div></div></div>`).join(""):`<div class="empty">No stops yet. Pick places in Explore or add a custom stop below.</div>`);
+ document.querySelectorAll("[data-t]").forEach(e=>{if(e.type==="time")e.onchange=()=>{it[+e.dataset.t].time=e.value;save()}});
+ document.querySelectorAll("[data-n]").forEach(e=>e.oninput=()=>{it[+e.dataset.n].note=e.value;save()});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{it.splice(+b.dataset.x,1);save();plan()});
+ document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[it[i-1],it[i]]=[it[i],it[i-1]];save();plan()}});
+ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(i<it.length-1){[it[i+1],it[i]]=[it[i],it[i+1]];save();plan()}});
+ dayopts();fillNear();
+ document.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>{$("nearsel").value=S.cur+":"+b.dataset.nb;$("rad").value="5";setRef();document.querySelector('.tabs button[data-t=explore]').click()});
+}
+const hv=(a,b)=>{const t=Math.PI/180,x=(b.lat-a.lat)*t,y=(b.lng-a.lng)*t,h=Math.sin(x/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+function leg(it,i){const x=it[i];if(i<1||x.lat==null)return"";let j=i-1;while(j>=0&&it[j].lat==null)j--;if(j<0)return"";const k=hv(it[j],x)*1.3;if(k<0.05)return"";const w=Math.round(k/4.5*60),v=k<15?22:k<100?55:80,d=Math.max(1,Math.round(k/v*60)),f=m=>m>=60?Math.floor(m/60)+" h "+(m%60?m%60+" min":""):m+" min";return`<div class="tip leg">↓ ${j===i-1?"":"from "+esc(it[j].name)+" · "}about ${k.toFixed(1)} km by road · ${k<=4?"walk "+f(w)+" · ":""}drive ${f(d)}</div>`}
+function fillNear(){const e=$("nearsel"),v=e.value;let o='<option value="">Distance filter: off</option><option value="gps">📍 Near my location</option>';S.days.forEach((d,i)=>d.forEach((x,k)=>{if(x.lat!=null)o+=`<option value="${i}:${k}">Near: Day ${i+1} · ${esc(x.name)}</option>`}));e.innerHTML=o;e.value=v}
+function setRef(){const v=$("nearsel").value;if(!v){st.ref=null;list();return}
+ if(v==="gps"){if(!navigator.geolocation){alert("Location is not available on this device.");$("nearsel").value="";return}
+  navigator.geolocation.getCurrentPosition(p=>{st.ref={lat:p.coords.latitude,lng:p.coords.longitude};list()},()=>{alert("Could not get your location. Allow location access, or pick an itinerary stop instead.");$("nearsel").value="";st.ref=null;list()});return}
+ const[i,k]=v.split(":").map(Number),x=S.days[i]&&S.days[i][k];st.ref=x&&x.lat!=null?{lat:x.lat,lng:x.lng}:null;list()}
+$("nearsel").onchange=setRef;$("rad").onchange=list;
+const tkok=x=>{const v=$("tkf").value;return!v||!!(x.tk&&(v==="free"?["free","book"]:["paid","mix"]).includes(x.tk[0]))};$("tkf").onchange=list;
+$("q").oninput=e=>{st.q=e.target.value;list()};
+$("city").onchange=e=>{st.city=e.target.value;list()};
+$("start").onchange=e=>{S.start=e.target.value||S.start;save();plan()};
+$("addc").onclick=()=>{const v=$("custom").value.trim();if(!v)return;S.days[S.cur].push({name:v,cn:"",city:"",cat:"",time:"",note:""});$("custom").value="";save();plan()};
+$("own").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.own.push({name:f.get("name"),cn:f.get("cn"),city:f.get("city"),cat:f.get("cat"),tip:f.get("tip")});save();e.target.reset();filters();list()};
+$("print").onclick=()=>window.print();
+const P=["Kar Wai","Teo","Kar Yi","Kar Lai","Mother","Yee Xuan"],SC=["Food","Transport","Tickets","Hotel","Shopping","Other"];
+if(!S.spend)S.spend={rate:0.6,exp:[]};
+const today=()=>new Date().toISOString().slice(0,10);
+function spend(){
+ const E=S.spend.exp,r=S.spend.rate,m=x=>x.cur==="CNY"?x.amt*r:x.amt,f=n=>"RM "+n.toFixed(2);
+ const tot=E.reduce((a,x)=>a+m(x),0),bc={},pd={},sh={};
+ P.forEach(p=>{pd[p]=0;sh[p]=0});
+ E.forEach(x=>{bc[x.cat]=(bc[x.cat]||0)+m(x);pd[x.paid]+=m(x);x.split.forEach(p=>sh[p]+=m(x)/x.split.length)});
+ const dr=P.map(p=>({p,v:sh[p]-pd[p]})).filter(n=>n.v>0.005),cr=P.map(p=>({p,v:pd[p]-sh[p]})).filter(n=>n.v>0.005),set=[];
+ let i=0,j=0;
+ while(i<dr.length&&j<cr.length){const a=Math.min(dr[i].v,cr[j].v);set.push(`${dr[i].p} pays ${cr[j].p} ${f(a)}`);dr[i].v-=a;cr[j].v-=a;if(dr[i].v<.005)i++;if(cr[j].v<.005)j++}
+ $("rate").value=r;
+ $("sp-out").innerHTML=`<h2>Summary</h2><div class="tools"><div><span class="tip">Total spent</span><div class="big">${f(tot)}</div><span class="tip">¥ ${(tot/r).toFixed(2)}</span></div><div><span class="tip">By category</span>${Object.keys(bc).length?Object.keys(bc).map(k=>`<div>${esc(k)}: <b>${f(bc[k])}</b></div>`).join(""):"<div class='tip'>No expenses yet.</div>"}</div><div><span class="tip">Who owes whom</span>${set.length?set.map(s=>`<div>${esc(s)}</div>`).join(""):"<div class='tip'>All settled.</div>"}</div></div>`+
+ `<h2>Per person</h2><div class="tw"><table><tr><th>Person</th><th>Paid</th><th>Share</th><th>Balance</th></tr>${P.map(p=>{const b=pd[p]-sh[p];return`<tr><td>${esc(p)}</td><td>${f(pd[p])}</td><td>${f(sh[p])}</td><td style="color:${b>=0?"var(--jade)":"var(--per)"}">${b>=0?"gets back ":"owes "}${f(Math.abs(b))}</td></tr>`}).join("")}</table></div>`+
+ `<h2>All expenses</h2><div class="row noprint" style="margin-bottom:8px"><button class="btn s o" id="undo">Undo last</button><button class="btn s d" id="rst">Reset all spending</button></div>`+(E.length?E.map((x,k)=>({x,k})).reverse().map(({x,k})=>`<div class="ex"><div><b>${x.cur==="CNY"?"¥":"RM "}${x.amt.toFixed(2)}</b> ${esc(x.desc||x.cat)} <span class="tip">${esc(x.cat)} · ${esc(x.date||"")}<br>Paid by ${esc(x.paid)}, split: ${x.split.length===P.length?"everyone":esc(x.split.join(", "))}</span></div><button class="btn s d" data-del="${k}">Delete</button></div>`).join(""):`<div class="empty">Record your first expense above.</div>`);
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this expense?")){E.splice(+b.dataset.del,1);save();spend()}});
+ $("undo").onclick=()=>{if(E.length){E.pop();save();spend()}};$("rst").onclick=()=>{if(E.length&&confirm("Delete ALL recorded expenses? This cannot be undone.")){E.length=0;save();spend()}};
+}
+$("scat").innerHTML=SC.map(c=>`<option>${c}</option>`).join("");
+$("paid").innerHTML=P.map(p=>`<option>${p}</option>`).join("");
+$("split").innerHTML=`<b>Split between:</b>`+P.map(p=>`<label><input type="checkbox" value="${p}" checked> ${p}</label>`).join("");
+$("sdate").value=today();
+$("rate").onchange=e=>{S.spend.rate=+e.target.value||S.spend.rate;save();spend()};
+$("spf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),sp=[...document.querySelectorAll("#split input:checked")].map(c=>c.value);if(!sp.length){alert("Choose at least one person to split with.");return}
+ S.spend.exp.push({amt:+f.get("amt"),cur:f.get("cur"),cat:f.get("cat"),desc:f.get("desc"),paid:f.get("paid"),date:f.get("date"),split:sp});save();e.target.reset();$("sdate").value=today();spend()};
+tabs();filters();dayopts();list();plan();spend();
+</script></body></html>
